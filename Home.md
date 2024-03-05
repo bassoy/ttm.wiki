@@ -47,7 +47,7 @@ make clean && make -j BLAS_FLAG=MKL
 The high-level template function of the high-performance tensor-times-matrix functions in [ttm.h](https://github.com/bassoy/ttm/blob/main/include/tlib/ttm.h) has the following signature:
 
 ### Interface (1)
-The high-level template function of the high-performance tensor-times-vector functions in [ttm.h](https://github.com/bassoy/ttv/blob/main/include/tlib/ttm.h) has the following signature:
+The high-level template function of the high-performance tensor-times-matrix functions in [ttm.h](https://github.com/bassoy/ttv/blob/main/include/tlib/ttm.h) has the following signature:
 
 ```cpp
 template<class value_t>  // arithmetic element type
@@ -63,7 +63,7 @@ The high-level template function of the high-performance tensor-times-matrix fun
 ```cpp
 template<
   class value_t,          // arithmetic element type
-  class parallel_policy,  // determines the type of execution 
+  class parallel_policy,  // determines the type of parallelism used 
   class slicing_policy,   // determines the tensor subtensor type, i.e. the slicing method
   class fusion_policy     // determines the loop fusion policy 
 >
@@ -71,7 +71,7 @@ tensor<value_t> tensor_times_vector(
   std::size_t     const  q,   // contraction dimension with 1<=q<=p
   tensor<value_t> const& A,   // contiguously stored input tensor A of order p with shape na and layout pia
   tensor<value_t> const& B,   // contiguously stored input tensor B of order 2 with shape nb
-  execution_policy      ep,   // see below
+  parallel_policy       ep,   // see below
   slicing_policy        sp,   // see below
   fusion_policy         fp,   // see below
 )
@@ -86,7 +86,7 @@ The C-like low-level template function of the high-performance tensor-times-matr
 template<
   class value_t,          // arithmetic element type
   class size_t,           // size type for the strides 
-  class execution_policy, // determines the type of execution 
+  class parallel_policy,  // determines the type of parallelism used
   class slicing_policy,   // determines the tensor subtensor type, i.e. the slicing method
   class fusion_policy     // determines the loop fusion policy 
 >
