@@ -46,7 +46,7 @@ make clean && make -j BLAS_FLAG=MKL
 # Interfaces
 The high-level template function of the high-performance tensor-times-matrix functions in [ttm.h](https://github.com/bassoy/ttm/blob/main/include/tlib/ttm.h) has the following signature:
 
-### Interface (1)
+1. Interface
 The high-level template function of the high-performance tensor-times-matrix functions in [ttm.h](https://github.com/bassoy/ttv/blob/main/include/tlib/ttm.h) has the following signature:
 
 ```cpp
@@ -57,7 +57,7 @@ tensor<value_t> operator*(
 ```
 The `operator*(...)` calls the C-like low-level function with the parameters `tlib::parallel_policy::omp_forloop`, `tlib::slicing_policy::slice` and `tlib::fusion_policy::all`.
 
-### Interface (2)
+2. Interface
 The high-level template function of the high-performance tensor-times-matrix functions in [ttm.h](https://github.com/bassoy/ttm/blob/main/include/tlib/ttm.h) has the following signature:
 
 ```cpp
@@ -79,7 +79,7 @@ tensor<value_t> tensor_times_vector(
 This function calls calls low-level function template that is described below.
 
 
-### Interface (3)
+3. Interface
 The C-like low-level template function of the high-performance tensor-times-matrix functions in [ttm.h](https://github.com/bassoy/ttv/blob/main/include/tlib/ttm.h) has the following signature:
 
 ```cpp
