@@ -44,3 +44,10 @@ cd ttm/test
 make clean && make -j BLAS_FLAG=MKL
 ./bin/main
 ```
+
+### Use BLAS
+
+Commonly used linking arguments for *Intel MLK* and for *OpenBLAS* are provided by provided by [`mkl.mk`](https://github.com/bassoy/ttm/blob/main/mkl.mk) and [`openblas.mk`](https://github.com/bassoy/ttm/blob/main/openblas.mk).
+Both `.mk` files are included by the unit test [`Makefile`](https://github.com/bassoy/ttm/blob/main/test/Makefile) and examples [`Makefile`](https://github.com/bassoy/ttm/blob/main/example/Makefile). If necessary, you can change your Intel MLK or OpenBLAS installation directory path in the respective `.mk` files.
+
+You can select the desired BLAS by providing either `BLAS_FLAG=MKL` or `BLAS_FLAG=OPENBLAS` when calling `make`, see previous paragraph. 
