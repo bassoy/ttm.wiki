@@ -11,7 +11,7 @@ git clone https://github.com/bassoy/ttm.git
 cd ttm
 ```
 
-### Install OpenBLAS or/and Intel MKL and OpenMP on Ubuntu
+### Install OpenBLAS, Intel MKL and OpenMP on Ubuntu
 
 ```bash
 sudo apt update && sudo apt install -y g++ libomp-dev libopenblas-dev libmkl-dev intel-mkl
