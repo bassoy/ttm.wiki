@@ -1,11 +1,15 @@
-### Clone the project
+### Clone
+
+Clone the *TTM* project
 
 ```bash
 git clone https://github.com/bassoy/ttm.git
 cd ttm
 ```
 
-### Install OpenBLAS, Intel MKL and OpenMP on Ubuntu
+### Install Dependencies 
+
+Install OpenBLAS, Intel MKL and OpenMP on Ubuntu
 
 ```bash
 sudo apt update && sudo apt install -y g++ libomp-dev libopenblas-dev libmkl-dev intel-mkl
@@ -19,7 +23,9 @@ mkdir build && cd build
 cmake .. -DBUILD_GMOCK=OFF && make -j && sudo make install
 ```
 
-### Compile and Execute Example Files
+### Examples
+
+Compile and Execute Example Files
 
 ```bash
 cd ttm/example
@@ -29,7 +35,10 @@ make clean && make -j BLAS_FLAG=MKL # or BLAS_FLAG=OPENBLAS
 ./interface3
 ```
 
-### Compile and Execute Unit Test
+### Unit Tests
+
+Compile and Execute Unit Test
+
 ```bash
 cd ttm/test
 make clean && make -j BLAS_FLAG=MKL
