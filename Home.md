@@ -1,8 +1,14 @@
 # General
 
-**TTM** is *header-only library* with `C++` functions that compute the mode-`q` tensor-matrix product. 
+*TTM* is *header-only library* with `C++` functions that compute the mode-`q` tensor-matrix product, see [equation](https://github.com/bassoy/ttm). Hence, you don't need to install TTM. However, whenever used, it needs to be linked with either *OpenBLAS* or *Intel MKL*. Support of BLIS and "standalone" will follow.
 
-# Installation
+Commonly used linking arguments for *Intel MLK* is provided by [`mkl.mk`](https://github.com/bassoy/ttm/blob/main/mkl.mk) and for *OpenBLAS* is provided by [`openblas.mk`](https://github.com/bassoy/ttm/blob/main/openblas.mk).
+Both `.mk` files are included by the unit test [`Makefile`](https://github.com/bassoy/ttm/blob/main/test/Makefile) and examples [`Makefile`](https://github.com/bassoy/ttm/blob/main/example/Makefile). If necessary, you can change your Intel MLK or OpenBLAS installation directory path in the respective `.mk` files.
+
+
+
+
+# Usage [Ubuntu]
 
 ### Clone the project
 
@@ -41,7 +47,6 @@ cd ttm/test
 make clean && make -j BLAS_FLAG=MKL
 ./bin/main
 ```
-
 
 # Interfaces
 The high-level template function of the high-performance tensor-times-matrix functions in [ttm.h](https://github.com/bassoy/ttm/blob/main/include/tlib/ttm.h) has the following signature:
