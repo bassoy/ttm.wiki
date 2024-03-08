@@ -6,11 +6,15 @@ $$
 $$
 
 where $q$ is the contraction mode, $\underline{\mathbf{A}}$ and $\underline{\mathbf{C}}$ are tensors of order $p$ with shapes $\mathbf{n}\_a= (n\_1,\dots n\_{q-1},n\_q ,n\_{q+1},\dots,n\_p)$ and $\mathbf{n}\_c = (n\_1,\dots,n\_{q-1},m,n\_{q+1},\dots,n\_p)$, respectively.
-The order-$2$ tensor $\mathbf{B}$ is a matrix with shape $\mathbf{n}\_b = (m,n\_{q})$.
+The order $2$ tensor $\mathbf{B}$ is a matrix with shape $\mathbf{n}\_b = (m,n\_{q})$. 
 
-A simple example of the tensor-matrix multiplication is the matrix-matrix multiplication with $\mathbf{C} = \mathbf{B} \cdot \mathbf{A}$ with $q=1$. The number of dimensions (order) $p$ and the dimensions $n_r$ as well as the linear tensor layout $\mathbf{\pi}$ of the tensors $\underline{\mathbf{A}}$ and $\underline{\mathbf{C}}$ can be chosen at runtime.
+The number of dimensions (order) $p$ and the dimensions $n_r$ as well as the linear tensor layout $\mathbf{\pi}$ of the tensors $\underline{\mathbf{A}}$, $\mathbf{B}$ and $\underline{\mathbf{C}}$ can be chosen at runtime, while $\underline{\mathbf{A}}$ and $\underline{\mathbf{C}}$ must have the same tensor layout.
+All C++ functions are based on the Loops-Over-GEMM (LoG) approach and utilize high-performance `gemv`, `gemm` or `gemm_batch` routines of `BLAS` such as OpenBLAS or Intel MKL without transposing tensors.
 
-All function implementations are based on the Loops-Over-GEMM (LOG) approach and utilize high-performance `gemm` or `gemm` routines of `BLAS` such as OpenBLAS or Intel MKL without transposing tensors.
+TTM provides three C++ interfaces to compute the tensor-matrix product, see [cpp-interfaces](https://github.com/bassoy/ttm/wiki/CPP--Interfaces).
 
-You don't need to install TTM. However, it needs to be linked with either *OpenBLAS* or *Intel MKL* when it is used. Support of BLIS and "standalone" will follow.
+Using the the two low-level interfaces, you can specify different versions using tags. 
+TTM provides 8 different C++ function templates that compute the tensor-matrix product, see [cpp-functions](https://github.com/bassoy/ttm/wiki/CPP--Interfaces).
+
+You don't need to install TTM. However, it needs to be linked with either *OpenBLAS* or *Intel MKL* when it is used. Support of BLIS and "standalone" will follow, see [installation](https://github.com/bassoy/ttm/wiki/Installation-&-Usage) for more info on usage and test installation.
 
