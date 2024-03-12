@@ -10,7 +10,7 @@ The order $2$ tensor $\mathbf{B}$ is a matrix with shape $\mathbf{n}\_b = (m,n\_
 
 The number of dimensions (order) $p$ and the dimensions $n_r$ as well as the linear tensor layout of the tensors $\underline{\mathbf{A}}$, $\mathbf{B}$ and $\underline{\mathbf{C}}$ can be chosen at runtime, while $\underline{\mathbf{A}}$ and $\underline{\mathbf{C}}$ must have the same tensor layout.
 The tensor layout is defined with thelp of a permutation tuple $\mathbf{\pi}$ of length $p$.
-We have free C++ function with which you can generate any $k$ order tensor layout. 
+We have free C++ function which will help you to generate any $k$ order tensor layout, including the first-order (column-major) or the last-order (row-major) storage formats.
 
 All C++ functions are based on the Loops-Over-GEMM (LoG) approach and utilize high-performance `gemv`, `gemm` or `gemm_batch` routines of `BLAS` such as OpenBLAS or Intel MKL without transposing tensors. 
 Depending on the combination of $q$ , $p$ and $\mathbf{\pi}$ , the matrix $\mathbf{B}$ might be transposed.
