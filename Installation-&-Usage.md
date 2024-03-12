@@ -9,7 +9,7 @@ cd ttm
 
 ### Install Dependencies 
 
-Install OpenBLAS, Intel MKL and OpenMP on Ubuntu
+Install OpenBLAS, Intel MKL and OpenMP on Ubuntu 20.04 or higher
 
 ```bash
 sudo apt update && sudo apt install -y g++ libomp-dev libopenblas-dev libmkl-dev intel-mkl
