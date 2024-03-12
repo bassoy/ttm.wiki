@@ -1,12 +1,3 @@
-### Clone
-
-Clone the *TTM* project
-
-```bash
-git clone https://github.com/bassoy/ttm.git
-cd ttm
-```
-
 ### Install Dependencies 
 
 Install OpenBLAS, Intel MKL and OpenMP on Ubuntu 20.04 or higher
@@ -17,10 +8,20 @@ sudo apt update && sudo apt install -y g++ libomp-dev libopenblas-dev libmkl-dev
 If you want to run unit tests, you need to have `googletest` installed
 
 ```bash
+cd ~/ # or any other directory you wish to clone googletest
 git clone https://github.com/google/googletest.git
 cd googletest
 mkdir build && cd build
 cmake .. -DBUILD_GMOCK=OFF && make -j && sudo make install
+```
+
+### Clone
+
+Clone the *TTM* project
+
+```bash
+cd ~/ # or any other directoy you wish to clone the project
+git clone https://github.com/bassoy/ttm.git
 ```
 
 ### Examples
@@ -28,6 +29,7 @@ cmake .. -DBUILD_GMOCK=OFF && make -j && sudo make install
 Compile and Execute Example Files
 
 ```bash
+cd ~/ # or any other directory you have cloned the project to
 cd ttm/example
 make clean && make -j BLAS_FLAG=MKL # or BLAS_FLAG=OPENBLAS
 ./interface1
@@ -40,6 +42,7 @@ make clean && make -j BLAS_FLAG=MKL # or BLAS_FLAG=OPENBLAS
 Compile and Execute Unit Test
 
 ```bash
+cd ~/ # or any other directory you have cloned the project to
 cd ttm/test
 make clean && make -j BLAS_FLAG=MKL
 ./bin/main
