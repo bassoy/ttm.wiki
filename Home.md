@@ -1,4 +1,4 @@
-*TTM* is header-only library with `C++` functions that compute the mode-`q` tensor-matrix product. It provides free C++ functions for parallel computing the **mode-`q` tensor-times-matrix product** of the general form
+**TLIB**(TTM) is header-only library with `C++` functions that compute the mode-`q` tensor-matrix product. It provides free C++ functions for parallel computing the **mode-`q` tensor-times-matrix product** of the general form
 
 $$
 \underline{\mathbf{C}} = \underline{\mathbf{A}} \bullet_q \mathbf{B} \quad :\Leftrightarrow \quad
@@ -15,10 +15,10 @@ We have free C++ function which will help you to generate any $k$ order tensor l
 All C++ functions are based on the Loops-Over-GEMM (LoG) approach and utilize high-performance `gemv`, `gemm` or `gemm_batch` routines of `BLAS` such as OpenBLAS or Intel MKL without transposing tensors. 
 Depending on the combination of $q$ , $p$ and $\mathbf{\pi}$ , the matrix $\mathbf{B}$ might be transposed.
 
-TTM provides three C++ interfaces to compute the tensor-matrix product, see [cpp-interfaces](https://github.com/bassoy/ttm/wiki/CPP--Interfaces).
+TLIB provides three C++ interfaces to compute the tensor-matrix product, see [cpp-interfaces](https://github.com/bassoy/ttm/wiki/CPP--Interfaces).
 
 Using the the two low-level interfaces, you can specify different versions using tags. 
-TTM provides 8 different C++ function templates that compute the tensor-matrix product, see [cpp-functions](https://github.com/bassoy/ttm/wiki/CPP--Interfaces).
+TLIB provides 8 different C++ function templates that compute the tensor-matrix product, see [cpp-functions](https://github.com/bassoy/ttm/wiki/CPP--Interfaces).
 
-You don't need to install TTM. However, it needs to be linked with either *OpenBLAS* or *Intel MKL* when it is used. Support of BLIS and "standalone" will follow, see [installation](https://github.com/bassoy/ttm/wiki/Installation-&-Usage) for more info on usage and test installation.
+You don't need to install TLIB. However, it needs to be linked with either *OpenBLAS* or *Intel MKL* when it is used. Support of BLIS and "standalone" will follow, see [installation](https://github.com/bassoy/ttm/wiki/Installation-&-Usage) for more info on usage and test installation.
 
