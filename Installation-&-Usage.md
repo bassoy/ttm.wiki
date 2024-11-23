@@ -31,7 +31,7 @@ Compile and Execute Example Files
 ```bash
 cd ~/ # or any other directory you have cloned the project to
 cd ttm/example
-make clean && make -j BLAS_FLAG=MKL # or BLAS_FLAG=OPENBLAS
+make clean && make -j BLAS_FLAG=MKL # or BLAS_FLAG=OPENBLAS or BLAS_FLAG=BLIS
 ./interface1
 ./interface2
 ./interface3
@@ -44,13 +44,13 @@ Compile and Execute Unit Test
 ```bash
 cd ~/ # or any other directory you have cloned the project to
 cd ttm/test
-make clean && make -j BLAS_FLAG=MKL
+make clean && make -j BLAS_FLAG=MKL # or BLAS_FLAG=OPENBLAS or BLAS_FLAG=BLIS
 ./bin/main
 ```
 
 ### Use BLAS
 
-Commonly used linking arguments for *Intel MLK* and for *OpenBLAS* are provided by provided by [`mkl.mk`](https://github.com/bassoy/ttm/blob/main/mkl.mk) and [`openblas.mk`](https://github.com/bassoy/ttm/blob/main/openblas.mk).
-Both `.mk` files are included by the unit test [`Makefile`](https://github.com/bassoy/ttm/blob/main/test/Makefile) and examples [`Makefile`](https://github.com/bassoy/ttm/blob/main/example/Makefile). If necessary, you can change your Intel MLK or OpenBLAS installation directory path in the respective `.mk` files.
+Commonly used linking arguments for *Intel MLK*, *OpenBLAS* and *AMD AOCL* are provided in [`mkl.mk`](https://github.com/bassoy/ttm/blob/main/mkl.mk), [`openblas.mk`](https://github.com/bassoy/ttm/blob/main/openblas.mk) and [`blis.mk`](https://github.com/bassoy/ttm/blob/main/blis.mk).
+Both `.mk` files are included by the unit test [`Makefile`](https://github.com/bassoy/ttm/blob/main/test/Makefile) and examples [`Makefile`](https://github.com/bassoy/ttm/blob/main/example/Makefile). If necessary, you can change your Intel MLK, OpenBLAS or AOCL installation directory path in the respective `.mk` files.
 
-You can select the desired BLAS by providing either `BLAS_FLAG=MKL` or `BLAS_FLAG=OPENBLAS` when calling `make`, see previous paragraph. 
+You can select the desired BLAS by providing either `BLAS_FLAG=MKL`, `BLAS_FLAG=OPENBLAS` or `BLAS_FLAG=BLIS` when calling `make`, see previous paragraph. 
