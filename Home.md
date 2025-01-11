@@ -30,7 +30,7 @@ TLIB provides 8 different C++ function templates that compute the tensor-matrix 
 
 ## Usage & Installation
 
-You don't need to install TLIB. However, it needs to be linked with either *OpenBLAS* or *Intel MKL* when it is used. Support of BLIS and "standalone" will follow, see [installation](https://github.com/bassoy/ttm/wiki/Installation-&-Usage) for more info on usage and test installation.
+You don't need to install TLIB. However, it needs to be linked with either *OpenBLAS* or *Intel MKL* or *BLIS/ AOCL* when it is used. Support for "standalone" will follow, see [installation](https://github.com/bassoy/ttm/wiki/Installation-&-Usage) for more info on usage and test installation.
 
 ## Issues & Contribution
 
